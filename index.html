@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gia phả họ Nguyễn</title>
+<style>
+:root{--ink:#1d2a2c;--paper:#f4f6f4;--card:#fff;--line:#cfd8d4;--jade:#2d6a5e;--plum:#8a3f63;--mute:#66767a}
+@media (prefers-color-scheme:dark){:root{--ink:#e6ecea;--paper:#151d1f;--card:#1e282b;--line:#34454a;--jade:#5fb3a2;--plum:#d68bb0;--mute:#93a4a8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+h1,.nm{font-family:Cambria,"Times New Roman",serif}
+header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+h1{margin:0;font-size:26px;flex:1 1 260px}
+button,input{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
+input{width:100%;max-width:280px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+nav{display:flex;gap:6px;padding:12px 20px 0}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main{padding:16px 20px 60px;max-width:960px}
+ul.t{list-style:none;margin:0;padding-left:22px;border-left:2px solid var(--line)}
+ul.t.root{padding-left:0;border:0}
+.node{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--jade);border-radius:6px;cursor:pointer}
+.node.f{border-left-color:var(--plum)}
+.node .nm{font-size:18px}.node small{color:var(--mute)}
+.tog{border:0;background:none;padding:0 4px;width:24px}
+.gen{font-size:12px;color:var(--mute);margin-left:auto;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+tr.row{cursor:pointer}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:min(480px,94vw);padding:20px}
+dialog::backdrop{background:#0008}
+dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:12px 0}dt{color:var(--mute)}dd{margin:0}
+.empty{padding:30px 0;color:var(--mute)}
+footer{padding:0 20px 30px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>Gia phả họ Nguyễn</h1><input id="q" type="search" placeholder="Tìm theo tên…" aria-label="Tìm theo tên"></header>
+<nav><button id="t1" aria-pressed="true">Cây gia phả</button><button id="t2" aria-pressed="false">Danh sách</button></nav>
+<main><section id="v1"></section><section id="v2" hidden></section></main>
+<footer>Cập nhật ngày 29/11/2026</footer>
+<dialog id="dlg"><h2 id="dt" class="nm" style="margin-top:0"></h2><dl id="dd"></dl><button id="cl">Đóng</button></dialog>
+<script>
+const M=[{"id": 1, "name": "Nguyễn Văn Đảng", "gender": "Nam", "birth": "", "death": "", "father_id": null, "spouse": "", "address": "", "job": "", "note": ""}, {"id": 2, "name": "Nguyễn Văn Tấu", "gender": "Nam", "birth": "", "death": "", "father_id": 1, "spouse": "", "address": "", "job": "", "note": ""}, {"id": 3, "name": "Nguyễn Văn Vọng", "gender": "Nam", "birth": "", "death": "13/2/2010", "father_id": 14, "spouse": "Nguyễn Thị Sở", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Làm ruộng", "note": ""}, {"id": 4, "name": "Nguyễn Văn Viễn", "gender": "Nam", "birth": "01/01/1959", "death": "", "father_id": 3, "spouse": "Nguyễn Thị Hợp", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Làm ruộng", "note": "Số CCCD: 027059007322"}, {"id": 5, "name": "Nguyễn Văn Cận", "gender": "Nam", "birth": "12/02/1963", "death": "", "father_id": 3, "spouse": "Nguyễn Thị Chín", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Làm ruộng", "note": ""}, {"id": 6, "name": "Nguyễn Thị Hợp", "gender": "Nữ", "birth": "02/20/2959", "death": "", "father_id": 3, "spouse": "Nguyễn Văn Viễn", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Làm ruộng", "note": "Số CCCD: 027159003308"}, {"id": 7, "name": "Nguyễn Thị Chín", "gender": "Nữ", "birth": "24/04/1966", "death": "", "father_id": 3, "spouse": "Nguyễn Văn Cận", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Làm ruộng", "note": ""}, {"id": 8, "name": "Nguyễn Thị Sở", "gender": "Nữ", "birth": "", "death": "07/06/1998", "father_id": 14, "spouse": "Nguyễn Văn Vọng", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Làm ruộng", "note": ""}, {"id": 9, "name": "Nguyễn Văn Cần", "gender": "Nam", "birth": "", "death": "11/1/2025", "father_id": 3, "spouse": "Nguyễn Thị Quế", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Công nhân", "note": "Tổ trởng tổ bảo dưỡng, làm việc tại nhà máy nhiệt điện Phả Lại"}, {"id": 10, "name": "Nguyễn Thị Cử", "gender": "Nữ", "birth": "", "death": "", "father_id": 3, "spouse": "Nguyễn Văn Cường", "address": "Thôn Bảo Tháp, xã Thái Bảo, Thành Phố Bắc Ninh", "job": "Làm ruộng", "note": ""}, {"id": 11, "name": "Nguyễn Thị Đào", "gender": "Nữ", "birth": "13/09/1982", "death": "", "father_id": 4, "spouse": "Nguyễn Văn Vĩ", "address": "Số nhà 87, đường Lê Nghĩa, Phường Tứ Minh, Thành Phố Hải Phòng", "job": "Giáo viên", "note": ""}, {"id": 12, "name": "Nguyễn Văn Vĩ", "gender": "Nam", "birth": "23/11/1981", "death": "", "father_id": 4, "spouse": "Nguyễn Thị Đào", "address": "Số nhà 87, đường Lê Nghĩa, Phường Tứ Minh, Thành Phố Hải Phòng", "job": "Kĩ sư", "note": "Trưởng phòng kỹ thuật, Trưởng phòng sản xuất"}, {"id": 13, "name": "Nguyễn Văn Phong", "gender": "Nam", "birth": "30/08/1985", "death": "", "father_id": 4, "spouse": "Nguyễn Thị Nga", "address": "Hưng Yên", "job": "Giám đốc", "note": "Giám đốc FPT, giám đốc cty Bắc Việt, Giám đốc cty Tân Thành Lam"}, {"id": 14, "name": "Nguyễn Văn Khoát", "gender": "Nam", "birth": "", "death": "1951", "father_id": 2, "spouse": "Nguyễn Thị Nhung", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Làm ruộng", "note": ""}, {"id": 15, "name": "Nguyễn Thị Nhung", "gender": "Nữ", "birth": "", "death": "", "father_id": 2, "spouse": "Nguyễn Văn Khoát", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Làm ruộng", "note": ""}, {"id": 16, "name": "Nguyễn Văn Tưởng", "gender": "Nam", "birth": "", "death": "1988", "father_id": 14, "spouse": "Âu Thị Chúc", "address": "", "job": "", "note": ""}, {"id": 17, "name": "Âu Thị Chúc", "gender": "Nam", "birth": "", "death": "1989", "father_id": 14, "spouse": "Nguyễn Văn Tưởng", "address": "", "job": "Làm ruộng", "note": ""}, {"id": 18, "name": "Nguyễn Thị Cư", "gender": "Nam", "birth": "", "death": "", "father_id": 3, "spouse": "Lại Văn Bản", "address": "", "job": "", "note": ""}, {"id": 19, "name": "Nguyễn Thị Cừ", "gender": "Nam", "birth": "", "death": "", "father_id": 3, "spouse": "", "address": "", "job": "", "note": ""}, {"id": 20, "name": "Nguyễn Thị Lệ", "gender": "Nam", "birth": "01/05/1982", "death": "", "father_id": 4, "spouse": "", "address": "Thành phố Bắc Ninh", "job": "Công nhân", "note": ""}, {"id": 21, "name": "Nguyễn Thị Quyên", "gender": "Nam", "birth": "", "death": "", "father_id": 9, "spouse": "", "address": "Thành phố Bắc Ninh", "job": "Lập trình", "note": ""}, {"id": 22, "name": "Nguyễn Văn Tiến", "gender": "Nam", "birth": "1991", "death": "", "father_id": 9, "spouse": "", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Kĩ sư", "note": ""}, {"id": 23, "name": "Nguyễn Hoàng Hải", "gender": "Nam", "birth": "2012", "death": "", "father_id": 9, "spouse": "", "address": "Thành phố Bắc Ninh", "job": "Học sinh", "note": ""}, {"id": 24, "name": "Nguyễn Thị Quế", "gender": "Nam", "birth": "", "death": "", "father_id": 3, "spouse": "Nguyễn Văn Cần", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Làm ruộng", "note": ""}, {"id": 25, "name": "Nguyễn Văn Cường", "gender": "Nam", "birth": "", "death": "", "father_id": 5, "spouse": "", "address": "", "job": "", "note": ""}, {"id": 26, "name": "Nguyễn Văn Kiêm", "gender": "Nam", "birth": "", "death": "", "father_id": 5, "spouse": "Nguyễn Thị Thanh", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Giám đốc", "note": ""}, {"id": 27, "name": "Nguyễn Thị Thanh", "gender": "Nam", "birth": "", "death": "", "father_id": 5, "spouse": "Nguyễn Văn Kiêm", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Giám đốc", "note": ""}, {"id": 28, "name": "Nguyễn Thị Nga", "gender": "Nam", "birth": "1985", "death": "", "father_id": 4, "spouse": "Nguyễn Văn Phong", "address": "Hưng Yên", "job": "Trưởng phòng", "note": ""}, {"id": 29, "name": "Nguyễn Văn Bưởng", "gender": "Nam", "birth": "1962", "death": "", "father_id": 16, "spouse": "Lại Thị Hồng", "address": "Đồng Nai", "job": "Thương gia", "note": ""}, {"id": 30, "name": "Lại Thị Hồng", "gender": "Nữ", "birth": "1962", "death": "", "father_id": 16, "spouse": "Nguyễn Văn Bưởng", "address": "Đồng Nai", "job": "Thương gia", "note": ""}, {"id": 31, "name": "Nguyễn Văn Phương", "gender": "Nam", "birth": "1985", "death": "", "father_id": 29, "spouse": "", "address": "Sài Gòn", "job": "", "note": ""}, {"id": 32, "name": "Nguyễn Văn Thanh", "gender": "Nam", "birth": "", "death": "", "father_id": 29, "spouse": "", "address": "Sài Gòn", "job": "", "note": ""}, {"id": 33, "name": "Nguyễn Thị Thu", "gender": "Nữ", "birth": "", "death": "", "father_id": 29, "spouse": "", "address": "Sài Gòn", "job": "", "note": ""}, {"id": 34, "name": "Nguyễn Quỳnh Trang", "gender": "Nam", "birth": "26/11/2005", "death": "", "father_id": 12, "spouse": "", "address": "Số nhà 87, đường Lê Nghĩa, Phường Tứ Minh, Thành Phố Hải Phòng", "job": "Cử nhân", "note": "02 Bằng cử nhân (Kinh tế, Luật)"}, {"id": 35, "name": "Nguyễn Hoàng Minh", "gender": "Nam", "birth": "27/08/2012", "death": "", "father_id": 12, "spouse": "", "address": "Số nhà 87, đường Lê Nghĩa, Phường Tứ Minh, Thành Phố Hải Phòng", "job": "Học sinh", "note": "Giải khuyến khích cờ vua thành phố Hải Dương.\nGiải nhất thi tiếng Anh (Nhất từ khối lớp 6 đến khối lớp 9)"}, {"id": 36, "name": "Nguyễn Nhật Bảo Long", "gender": "Nam", "birth": "2011", "death": "", "father_id": 13, "spouse": "", "address": "Hưng Yên", "job": "Học sinh", "note": "Thủ khoa cấp 3 (2026)"}, {"id": 37, "name": "Nguyễn Nhật Bảo An", "gender": "Nam", "birth": "", "death": "", "father_id": 13, "spouse": "", "address": "Hưng Yên", "job": "Học sinh", "note": "Giải nhất thi Toán lớp 2 (2025)\nGiải nhất thi Tiếng Anh lớp 2 (2025)"}, {"id": 38, "name": "Nguyễn Thị Thiên Hương", "gender": "Nữ", "birth": "", "death": "", "father_id": 25, "spouse": "", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Học sinh", "note": ""}, {"id": 39, "name": "Nguyễn Hoàng Dũng", "gender": "Nam", "birth": "2011", "death": "", "father_id": 25, "spouse": "", "address": "Thôn Bà Than, xã Cao Đức, Thành Phố Bắc Ninh", "job": "Học sinh", "note": ""}, {"id": 40, "name": "Nguyễn Hoàng Sơn", "gender": "Nam", "birth": "", "death": "", "father_id": 25, "spouse": "", "address": "", "job": "Học sinh", "note": ""}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const collapsed=new Set(), byId=Object.fromEntries(M.map(m=>[m.id,m]));
+const years=m=>m.birth||m.death?`${esc(m.birth||"?")} – ${esc(m.death||"")}`:"";
+function tree(){
+  if(!M.length){$("v1").innerHTML='<div class="empty">Chưa có dữ liệu.</div>';return}
+  const kids={};
+  M.forEach(m=>{const k=byId[m.father_id]?m.father_id:0;(kids[k]??=[]).push(m)});
+  const go=(m,d)=>{const c=kids[m.id]||[],open=!collapsed.has(m.id);
+    return `<li><div class="node ${m.gender==="Nữ"?"f":""}" data-id="${m.id}">
+      <button class="tog" data-tog="${m.id}" aria-label="Thu gọn / mở rộng">${c.length?(open?"▾":"▸"):""}</button>
+      <span class="nm">${esc(m.name)}</span><small>${years(m)}${m.spouse?" · "+esc(m.spouse):""}</small>
+      <span class="gen">Đời ${d}${c.length?" · "+c.length+" con":""}</span></div>
+      ${c.length&&open?`<ul class="t">${c.map(x=>go(x,d+1)).join("")}</ul>`:""}</li>`};
+  $("v1").innerHTML=`<ul class="t root">${(kids[0]||[]).map(m=>go(m,1)).join("")}</ul>`;
+}
+function list(){
+  const q=$("q").value.trim().toLowerCase(), r=M.filter(m=>!q||m.name.toLowerCase().includes(q));
+  $("v2").innerHTML=r.length?`<table><tr><th>Họ tên</th><th>Giới tính</th><th>Sinh – mất</th><th>Cha</th></tr>`+
+    r.map(m=>`<tr class="row" data-id="${m.id}"><td>${esc(m.name)}</td><td>${esc(m.gender)}</td><td>${years(m)}</td><td>${esc(byId[m.father_id]?.name||"")}</td></tr>`).join("")+"</table>"
+    :'<div class="empty">Không tìm thấy ai với tên này.</div>';
+}
+function tab(n){[1,2].forEach(i=>{$("v"+i).hidden=i!==n;$("t"+i).setAttribute("aria-pressed",i===n)})}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+$("q").oninput=()=>{tab(2);list()};
+function show(id){
+  const m=byId[id]; if(!m)return; $("dt").textContent=m.name;
+  const rows=[["Giới tính",m.gender],["Năm sinh",m.birth],["Năm mất",m.death],["Cha",byId[m.father_id]?.name],["Vợ/Chồng",m.spouse],["Nơi ở",m.address],["Nghề nghiệp",m.job],["Ghi chú",m.note]].filter(r=>r[1]);
+  $("dd").innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
+  $("dlg").showModal();
+}
+$("cl").onclick=()=>$("dlg").close();
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tog]");
+  if(t){const id=+t.dataset.tog;collapsed.has(id)?collapsed.delete(id):collapsed.add(id);tree();return}
+  const n=e.target.closest("[data-id]"); if(n)show(+n.dataset.id);
+});
+tree();list();
+</script>
+</body>
+</html>
